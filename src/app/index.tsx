@@ -1,98 +1,180 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import { Link } from 'expo-router';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.logo}>
+            RALLY<Text style={styles.logoDot}>.</Text>
+          </Text>
+          <Text style={styles.headerLabel}>PICKLEBALL TRAINING</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.welcome}>
+          <Text style={styles.eyebrow}>YOUR GAME, YOUR PROGRESS</Text>
+          <Text style={styles.heading}>Play with{'\n'}purpose.</Text>
+          <Text style={styles.subtitle}>
+            Smarter practices. Better lessons. More confident play.
+          </Text>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={styles.sectionTitle}>How are you using Rally?</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Link href={{ pathname: '/builder', params: { mode: 'player' } }} asChild>
+          <Pressable style={styles.modeCard}>
+            <View style={styles.modeIcon}>
+              <Text style={styles.iconText}>↗</Text>
+            </View>
+            <View style={styles.modeContent}>
+              <Text style={styles.modeTitle}>I'm a player</Text>
+              <Text style={styles.modeDescription}>
+                Build a practice around your goals and available players.
+              </Text>
+            </View>
+            <Text style={styles.arrow}>→</Text>
+          </Pressable>
+        </Link>
+
+        <Link href={{ pathname: '/builder', params: { mode: 'coach' } }} asChild>
+          <Pressable style={styles.modeCard}>
+            <View style={styles.modeIcon}>
+              <Text style={styles.iconText}>✦</Text>
+            </View>
+            <View style={styles.modeContent}>
+              <Text style={styles.modeTitle}>I'm a coach</Text>
+              <Text style={styles.modeDescription}>
+                Create structured lessons for your students.
+              </Text>
+            </View>
+            <Text style={styles.arrow}>→</Text>
+          </Pressable>
+        </Link>
+
+        <Text style={styles.footer}>ONE SESSION AT A TIME.</Text>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: '#F6F7F2',
+  },
+  content: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 40,
+  },
+  header: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
-  heroSection: {
+  logo: {
+    fontSize: 25,
+    fontWeight: '900',
+    letterSpacing: -1.5,
+    color: '#172A25',
+  },
+  logoDot: {
+    color: '#A4CB55',
+  },
+  headerLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 1.5,
+    color: '#7D877F',
+  },
+  welcome: {
+    marginTop: 58,
+    marginBottom: 35,
+  },
+  eyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 2,
+    color: '#71834E',
+    marginBottom: 14,
+  },
+  heading: {
+    fontSize: 52,
+    lineHeight: 57,
+    fontWeight: '800',
+    letterSpacing: -2.5,
+    color: '#172A25',
+  },
+  subtitle: {
+    fontSize: 15,
+    lineHeight: 23,
+    color: '#737C76',
+    marginTop: 16,
+    maxWidth: 290,
+  },
+  sectionTitle: {
+    fontSize: 19,
+    fontWeight: '700',
+    color: '#172A25',
+    marginBottom: 16,
+  },
+  modeCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 18,
+    flexDirection: 'row',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E9ECE5',
+    marginBottom: 14,
+  },
+  modeIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 13,
+    backgroundColor: '#EEF4E4',
     justifyContent: 'center',
+    alignItems: 'center',
+  },
+  iconText: {
+    fontSize: 25,
+    color: '#526D37',
+  },
+  modeContent: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    marginLeft: 15,
+    marginRight: 8,
   },
-  title: {
+  modeTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#172A25',
+  },
+  modeDescription: {
+    fontSize: 12,
+    lineHeight: 18,
+    color: '#818982',
+    marginTop: 5,
+  },
+  arrow: {
+    fontSize: 21,
+    color: '#71834E',
+  },
+  footer: {
     textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 2,
+    color: '#A0A79F',
+    marginTop: 35,
   },
 });
